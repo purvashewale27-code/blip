@@ -1,0 +1,159 @@
+{
+ "seconds": 17.9,
+ "sources": [
+  {
+   "name": "OpenSSH server log",
+   "origin": "Loghub",
+   "kind": "real",
+   "records": 655147,
+   "raw_mb": 73.4,
+   "parquet_mb": 8.1
+  },
+  {
+   "name": "Internet firewall log",
+   "origin": "UCI 542",
+   "kind": "real",
+   "records": 65532,
+   "raw_mb": 2.9,
+   "parquet_mb": 1.1
+  },
+  {
+   "name": "DNS server log",
+   "origin": "AIT-LDSv2 russellmitchell",
+   "kind": "simulated",
+   "records": 275900,
+   "raw_mb": 32.2,
+   "parquet_mb": 4.7
+  }
+ ],
+ "ssh_unparsed": 0,
+ "ssh_failed_lines": 197587,
+ "ssh_failed_attempts": 344631,
+ "ssh_accepted": 182,
+ "ssh_source_ips": 1182,
+ "ssh_categories": [
+  {
+   "category": "auth_failure_detail",
+   "severity": "low",
+   "lines": 213659,
+   "events": 213659
+  },
+  {
+   "category": "failed_password",
+   "severity": "medium",
+   "lines": 197587,
+   "events": 344631
+  },
+  {
+   "category": "connection_closed",
+   "severity": "info",
+   "lines": 117663,
+   "events": 117663
+  },
+  {
+   "category": "too_many_failures",
+   "severity": "high",
+   "lines": 75261,
+   "events": 75261
+  },
+  {
+   "category": "invalid_user",
+   "severity": "medium",
+   "lines": 29188,
+   "events": 29188
+  },
+  {
+   "category": "dns_mismatch_warning",
+   "severity": "low",
+   "lines": 19406,
+   "events": 19406
+  },
+  {
+   "category": "scan_or_protocol_error",
+   "severity": "low",
+   "lines": 1827,
+   "events": 1827
+  },
+  {
+   "category": "session",
+   "severity": "info",
+   "lines": 364,
+   "events": 364
+  },
+  {
+   "category": "accepted_login",
+   "severity": "info",
+   "lines": 182,
+   "events": 182
+  },
+  {
+   "category": "other",
+   "severity": "info",
+   "lines": 10,
+   "events": 10
+  }
+ ],
+ "firewall_actions": [
+  {
+   "action": "allow",
+   "count": 37640
+  },
+  {
+   "action": "deny",
+   "count": 14987
+  },
+  {
+   "action": "drop",
+   "count": 12851
+  },
+  {
+   "action": "reset-both",
+   "count": 54
+  }
+ ],
+ "firewall_duplicates": 8362,
+ "dns_attacks": [
+  {
+   "attack": "benign",
+   "lines": 221865,
+   "queries": 63299,
+   "first": "2022-01-21 00:02",
+   "last": "2022-01-24 23:58"
+  },
+  {
+   "attack": "dns_exfiltration",
+   "lines": 53054,
+   "queries": 17693,
+   "first": "2022-01-21 00:00",
+   "last": "2022-01-24 13:52"
+  },
+  {
+   "attack": "service_scan",
+   "lines": 443,
+   "queries": 116,
+   "first": "2022-01-24 03:56",
+   "last": "2022-01-24 03:57"
+  },
+  {
+   "attack": "dns_scan",
+   "lines": 414,
+   "queries": 135,
+   "first": "2022-01-24 03:01",
+   "last": "2022-01-24 03:01"
+  },
+  {
+   "attack": "network_scan",
+   "lines": 92,
+   "queries": 24,
+   "first": "2022-01-24 03:02",
+   "last": "2022-01-24 03:37"
+  },
+  {
+   "attack": "web_attack_or_other",
+   "lines": 32,
+   "queries": 10,
+   "first": "2022-01-24 03:01",
+   "last": "2022-01-24 03:59"
+  }
+ ]
+}

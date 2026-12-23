@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Data | BLIP</title>
+<meta name="description" content="A SIEM-lite student project: PySpark, hypothesis testing, machine learning and security management on real server and firewall logs.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main id="main">
+  <p class="load-error" id="load-error" role="alert" hidden></p>
+
+  <section id="bigdata" style="--accent:var(--yellow)">
+    <div class="arc" data-arc="BIG DATA"></div>
+    <h1 class="title rise"><span data-n="all_records"></span> records, sorted</h1>
+    <p class="intro rise">Three sources, read and categorised with PySpark on one laptop in <span data-n="seconds"></span> seconds.</p>
+    <div class="pills tabs" id="tabs"></div>
+    <div class="view" id="sources-view" data-tab="Data sources">
+    <div class="cards three" id="sources"></div>
+    </div>
+    <div class="view" id="categories-view" data-tab="Log categories">
+    <div class="panel">
+      <h3>What the SSH server wrote down</h3>
+      <p class="note">Lines per category, real OpenSSH log. The colour of the tag shows the severity we gave each category.</p>
+      <div id="categories"></div>
+      <p class="note">Watch out: one line can say “message repeated 5 times”. Counting lines gives <b data-n="failed_lines"></b> failed logins. The true number is <b data-n="failed_total"></b>.</p>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script src="charts.js"></script>
+<script src="layout.js"></script>
+<script src="source.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

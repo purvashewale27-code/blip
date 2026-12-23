@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLIP: Security Log Analytics using Big Data</title>
+<meta name="description" content="A SIEM-lite student project: PySpark, hypothesis testing, machine learning and security management on real server and firewall logs.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main id="main">
+  <p class="load-error" id="load-error" role="alert" hidden></p>
+
+  <section class="hero">
+    <h1 class="wordmark" aria-label="BLIP"><span aria-hidden="true">BL</span><i class="spike" aria-hidden="true"></i><span aria-hidden="true">P</span></h1>
+    <p class="tagline">Attacks leave a blip.</p>
+    <p class="lead">Security log analytics on real server logs, with the statistics behind every alert.</p>
+    <a class="pill huge" href="dashboard.html"><b>OPEN THE DASHBOARD</b><small><span data-n="ssh_records"></span> real log lines analysed</small></a>
+    <div class="hero-chart" id="hero-chart"></div>
+    <p class="caption">Failed logins per hour on a real SSH server, 10 December to 7 January. Orange hours crossed a limit.</p>
+  </section>
+
+  <section class="hub" aria-label="Explore the project">
+    <div class="cards four">
+      <a class="source" style="--fill:var(--yellow)" href="bigdata.html"><span class="kind">Big Data</span><b class="big" data-n="all_records"></b><p>records sorted with PySpark</p></a>
+      <a class="source" style="--fill:var(--teal)" href="statistics.html"><span class="kind">Testing of Hypothesis</span><b class="big" data-n="tests"></b><p>questions tested with statistics</p></a>
+      <a class="source" style="--fill:var(--violet)" href="models.html"><span class="kind">AI/ML, simulated data</span><b class="big" data-n="best_f1"></b><p>best F1 score, by <span data-n="best_name"></span></p></a>
+      <a class="source" style="--fill:var(--green)" href="ism.html"><span class="kind">Security management</span><b class="big" data-n="retention"></b><p>days: how long our policy keeps logs</p></a>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<a class="pill sticky-cta" href="dashboard.html">OPEN THE DASHBOARD</a>
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script src="charts.js"></script>
+<script src="layout.js"></script>
+<script src="source.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

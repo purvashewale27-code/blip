@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI/ML | BLIP</title>
+<meta name="description" content="A SIEM-lite student project: PySpark, hypothesis testing, machine learning and security management on real server and firewall logs.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main id="main">
+  <p class="load-error" id="load-error" role="alert" hidden></p>
+
+  <section id="models" style="--accent:var(--violet)">
+    <div class="arc" data-arc="AI / ML"></div>
+    <h1 class="title rise">Old attacks are easy. New ones are not.</h1>
+    <p class="intro rise">Tested on labelled attacks from a <b>simulated</b> company network (AIT testbed). Models learned from 21 and 22 January, limits were set on the 23rd, and scores come from the 24th.</p>
+    <div class="pills tabs" id="tabs"></div>
+    <div class="view" id="scores-view" data-tab="Scores">
+    <div class="panel">
+      <h3>Scores on the test day</h3>
+      <p class="note"><span class="tag sim">Simulated data</span> One row is one DNS query. Best value in each column is bold.</p>
+      <div class="scroll" id="scores"></div>
+    </div>
+    </div>
+    <div class="view" id="new-view" data-tab="New attacks">
+    <div class="panel">
+      <h3>Share of attacks found</h3>
+      <p class="note"><span class="tag sim">Simulated data</span> Known = data theft over DNS, seen in training. New = scans that first appear on the test day (<span data-n="new_attacks"></span> queries).</p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Known attack</span><span><i style="background:var(--series-2)"></i>New attacks</span></div>
+      <div id="known-new"></div>
+      <p class="callout" id="ml-callout"></p>
+    </div>
+    </div>
+    <div class="view" id="detail-view" data-tab="Each detector">
+    <div class="panel">
+      <div class="panel-head"><div><h3>Look closer at one detector</h3><p class="note"><span class="tag sim">Simulated data</span></p></div>
+        <div class="pills" id="detectors" role="group" aria-label="Detector"></div></div>
+      <div class="cards two flat"><div><h4>Confusion matrix</h4><div id="confusion"></div></div>
+        <div><h4>Precision and recall at every limit</h4><div id="pr"></div></div></div>
+    </div>
+    </div>
+    <div class="view" id="try-view" data-tab="Try it">
+    <div class="cards two">
+      <form class="panel try" id="try">
+        <h3>Try the model</h3>
+        <p class="note">Type a DNS name. The trained Random Forest scores it live.</p>
+        <label for="dns-name">DNS name</label>
+        <input id="dns-name" maxlength="253" required autocomplete="off" spellcheck="false" value="www.wikipedia.org">
+        <label for="dns-rate">Different names this computer asked for in the last minute: <output id="rate-out">4</output></label>
+        <input id="dns-rate" type="range" min="1" max="300" value="4">
+        <div class="examples"><button type="button" data-example="normal">Normal name</button><button type="button" data-example="theft">Data hidden in a name</button><button type="button" data-example="scan">Name-guessing burst</button></div>
+        <button class="pill" type="submit">Check it</button>
+        <div id="try-result" aria-live="polite"></div>
+      </form>
+      <div class="panel"><h3>Same idea, real server</h3><p class="note" id="real-note"></p><div class="scroll" id="real-table"></div></div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script src="charts.js"></script>
+<script src="layout.js"></script>
+<script src="source.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

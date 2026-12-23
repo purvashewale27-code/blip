@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | BLIP</title>
+<meta name="description" content="A SIEM-lite student project: PySpark, hypothesis testing, machine learning and security management on real server and firewall logs.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main id="main">
+  <p class="load-error" id="load-error" role="alert" hidden></p>
+
+  <section id="dashboard" style="--accent:var(--pink)">
+    <div class="arc" data-arc="DASHBOARD"></div>
+    <h1 class="title rise">What the logs caught</h1>
+    <p class="intro rise">Real OpenSSH server log, 10 December to 7 January.</p>
+    <div class="pills tabs" id="tabs"></div>
+    <div class="view" id="volume-view" data-tab="Overview">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div><h3>Failed logins per hour</h3><p class="note">Orange bars crossed the fixed limit or the rolling limit.</p></div>
+        <div class="pills" id="range" role="group" aria-label="Time range"></div>
+      </div>
+      <div id="volume"></div>
+      <div class="legend" id="volume-legend"></div>
+      <details class="table-view"><summary>Show the busiest 20 hours as a table</summary><div class="scroll" id="volume-table"></div></details>
+    </div>
+    </div>
+    <div class="view" id="incidents-view" data-tab="Incidents">
+    <div class="panel">
+      <div class="panel-head">
+        <div><h3>Incidents</h3><p class="note" id="rule-note"></p></div>
+        <div class="pills" id="severity" role="group" aria-label="Severity"></div>
+      </div>
+      <div class="scroll" id="incident-table"></div>
+      <button class="pill ghost" id="more">Show 10 more</button>
+    </div>
+    </div>
+    <div class="view" id="attackers-view" data-tab="Attackers">
+    <div class="cards two">
+      <div class="panel"><h3>Busiest attackers</h3><p class="note">Failed logins by source IP</p><div id="top-ips"></div></div>
+      <div class="panel"><h3>Most guessed usernames</h3><p class="note">Failed logins by username</p><div id="top-users"></div></div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script src="charts.js"></script>
+<script src="layout.js"></script>
+<script src="source.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+{
+ "retention_days": 180,
+ "searchable_days": 90,
+ "retention": [
+  {
+   "type": "SSH, firewall and DNS logs",
+   "searchable": "90 days",
+   "total": "180 days",
+   "basis": "CERT-In minimum"
+  },
+  {
+   "type": "Alerts and hourly statistics",
+   "searchable": "180 days",
+   "total": "1 year",
+   "basis": "Our policy: compare with last year"
+  },
+  {
+   "type": "Incident records and evidence",
+   "searchable": "1 year",
+   "total": "3 years after closing",
+   "basis": "Our policy: audits and legal claims"
+  },
+  {
+   "type": "Logs under investigation",
+   "searchable": "Until closed",
+   "total": "Until legal hold ends",
+   "basis": "Deletion is paused"
+  }
+ ],
+ "retention_check": {
+  "review_date": "2017-06-20",
+  "oldest_kept": "2016-12-22",
+  "partitions": 25,
+  "expired": 12,
+  "kept": 13,
+  "expired_days": [
+   "10 Dec",
+   "11 Dec",
+   "12 Dec",
+   "13 Dec",
+   "14 Dec",
+   "15 Dec",
+   "16 Dec",
+   "17 Dec",
+   "18 Dec",
+   "19 Dec",
+   "20 Dec",
+   "21 Dec"
+  ]
+ },
+ "evidence": [
+  {
+   "file": "OpenSSH log",
+   "bytes": 73417506,
+   "sha256": "89eee9e36c182722f9fadc6e5617a4818ffc66109e7e222b8f9e8b78fc3aa2f3"
+  },
+  {
+   "file": "UCI firewall log",
+   "bytes": 2876998,
+   "sha256": "0b42e7eb9a4d7c314f65810c447ebf7f09d5e3e106ec14d36950a9ebac61e9c0"
+  },
+  {
+   "file": "AIT DNS log (simulated)",
+   "bytes": 32228543,
+   "sha256": "3b26c8774eab02ea72c46e7c3eead9e7a3601c6f169ce83b3bd4cafd7674888b"
+  },
+  {
+   "file": "AIT DNS labels (simulated)",
+   "bytes": 11156515,
+   "sha256": "3712f7e48ee1121a23f37d7dd14a4e729b3a86ad58ba9f365f7209dfc58cb5fe"
+  }
+ ],
+ "lifecycle": [
+  {
+   "step": "Prepare",
+   "csf": "Govern, Identify, Protect",
+   "does": "Collect logs, set limits, assign roles, practise the playbook."
+  },
+  {
+   "step": "Detect",
+   "csf": "Detect",
+   "does": "The pipeline raises an alert when a rule, limit or model is triggered."
+  },
+  {
+   "step": "Respond",
+   "csf": "Respond",
+   "does": "Check the alert, set severity, block the source, keep evidence, notify."
+  },
+  {
+   "step": "Recover",
+   "csf": "Recover",
+   "does": "Reset accounts, restore clean systems, watch closely for 7 days."
+  },
+  {
+   "step": "Improve",
+   "csf": "Identify (Improvement)",
+   "does": "Hold a review and tune limits, rules and training data."
+  }
+ ],
+ "playbook": [
+  {
+   "step": "Confirm",
+   "time": "15 min",
+   "does": "Open the incident. Check source IP, attempts, usernames, and above all whether any login succeeded."
+  },
+  {
+   "step": "Classify",
+   "time": "15 min",
+   "does": "Use the severity table. A success after failures is critical until a person proves it harmless."
+  },
+  {
+   "step": "Contain",
+   "time": "30 min",
+   "does": "Block the IP at the firewall. If a login succeeded, end the session and lock the account."
+  },
+  {
+   "step": "Report",
+   "time": "6 hours",
+   "does": "Report to CERT-In within 6 hours of noticing if the incident type is reportable. Tell the system owner."
+  },
+  {
+   "step": "Remove",
+   "time": "Same day",
+   "does": "Reset passwords, look for new users, SSH keys and scheduled jobs, then rebuild if anything is found."
+  },
+  {
+   "step": "Learn",
+   "time": "5 days",
+   "does": "Write what happened, what worked, and what changes. Update limits and the block list."
+  }
+ ],
+ "compliance": [
+  {
+   "need": "Create and collect logs",
+   "iso": "8.15 Logging",
+   "csf": "PR.PS-04",
+   "evidence": "Three log sources parsed into Parquet (s1_ingest.py)",
+   "status": "Implemented"
+  },
+  {
+   "need": "Watch for unusual activity",
+   "iso": "8.16 Monitoring activities",
+   "csf": "DE.CM-01",
+   "evidence": "Two volume limits and four detectors; runs in batches, not live",
+   "status": "Partial"
+  },
+  {
+   "need": "Keep clocks in step",
+   "iso": "8.17 Clock synchronization",
+   "csf": "",
+   "evidence": "NTP rule written in the policy; old logs cannot prove it",
+   "status": "Documented"
+  },
+  {
+   "need": "Protect stored logs",
+   "iso": "5.33 Protection of records",
+   "csf": "PR.DS-01",
+   "evidence": "SHA-256 fingerprints; no encryption or access control yet",
+   "status": "Partial"
+  },
+  {
+   "need": "Delete logs on time",
+   "iso": "8.10 Information deletion",
+   "csf": "",
+   "evidence": "Report of partitions past 180 days; deletion needs approval",
+   "status": "Partial"
+  },
+  {
+   "need": "Know the legal duties",
+   "iso": "5.31 Legal, statutory, regulatory and contractual requirements",
+   "csf": "GV.OC-03",
+   "evidence": "CERT-In 180-day and 6-hour rules built into policy and playbook",
+   "status": "Documented"
+  },
+  {
+   "need": "Plan for incidents",
+   "iso": "5.24 Incident management planning and preparation",
+   "csf": "RS.MA-01",
+   "evidence": "Roles, lifecycle and brute-force playbook",
+   "status": "Documented"
+  },
+  {
+   "need": "Decide what is an incident",
+   "iso": "5.25 Assessment and decision on events",
+   "csf": "DE.AE-02, DE.AE-08, RS.MA-03",
+   "evidence": "Rule of 5 failures in 10 minutes and four severity levels",
+   "status": "Implemented"
+  },
+  {
+   "need": "Respond and contain",
+   "iso": "5.26 Response to incidents",
+   "csf": "RS.MI-01, RS.MI-02",
+   "evidence": "Playbook steps; blocking is done by a person",
+   "status": "Documented"
+  },
+  {
+   "need": "Collect evidence",
+   "iso": "5.28 Collection of evidence",
+   "csf": "RS.AN-07",
+   "evidence": "Raw logs unchanged and fingerprinted; Parquet keeps the original message",
+   "status": "Implemented"
+  },
+  {
+   "need": "Learn from incidents",
+   "iso": "5.27 Learning from incidents",
+   "csf": "ID.IM-03",
+   "evidence": "Review template with threshold tuning",
+   "status": "Documented"
+  },
+  {
+   "need": "Stop password guessing",
+   "iso": "8.5 Secure authentication",
+   "csf": "PR.AA-03",
+   "evidence": "Advice only: SSH keys, MFA, no root login",
+   "status": "Documented"
+  }
+ ],
+ "example_largest": {
+  "src_ip": "59.63.188.30",
+  "start": "Jan 3 10:07",
+  "end": "Jan 5 12:22",
+  "attempts": 86294,
+  "peak_10min": 467,
+  "usernames": 1,
+  "logins_after": 0,
+  "login_user": null,
+  "severity": "high"
+ },
+ "example_critical": {
+  "src_ip": "123.255.103.142",
+  "start": "Dec 20 17:24",
+  "end": "Dec 20 17:26",
+  "attempts": 5,
+  "peak_10min": 5,
+  "usernames": 1,
+  "logins_after": 1,
+  "login_user": "curi",
+  "severity": "critical",
+  "logins_same_user_ip": 5
+ }
+}

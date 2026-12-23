@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions | BLIP</title>
+<meta name="description" content="A SIEM-lite student project: PySpark, hypothesis testing, machine learning and security management on real server and firewall logs.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main id="main">
+  <p class="load-error" id="load-error" role="alert" hidden></p>
+
+  <section id="faq">
+    <h1 class="title rise">Questions?</h1>
+    <div class="faq">
+      <details><summary>Is this real data?</summary><p>The SSH log and the firewall records are real. The DNS log used to score the models comes from a simulated test network, because real logs rarely come with trustworthy attack labels. It is marked “Simulated data” wherever it appears.</p></details>
+      <details><summary>Why is there a gap in the chart?</summary><p>The server log has only 9 lines between 23 and 29 December. We treat that as missing logs, not as six quiet days, and leave those hours out of every calculation.</p></details>
+      <details><summary>Did anyone break in?</summary><p>We cannot confirm it either way. One login succeeded right after 5 failures. The same person logged in from the same address at other times, so a mistyped password is the likely reason, but the log alone cannot prove that.</p></details>
+      <details><summary>Why not use only the best model?</summary><p>Random Forest had the best overall score but found none of the attack types missing from its training data. A simple rule caught one of them completely. Using several methods together covers more.</p></details>
+      <details><summary>How do you know the model did not cheat?</summary><p>It learned only from earlier days and was scored on a later one. It never sees the computer’s address, the time or the label. The data-theft attack does run through all the days, so its high score applies to that attack only.</p></details>
+      <details><summary>Is this a full SIEM?</summary><p>No. It works on saved files in batches. A full SIEM also collects logs live, controls who can see them, and sends alerts to people.</p></details>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2 class="rise">Follow<br>the blips.</h2>
+    <a class="pill huge" href="dashboard.html"><b>OPEN THE DASHBOARD</b><small>Every number comes from the pipeline</small></a>
+    <div class="closing-chart" id="closing-chart" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script src="charts.js"></script>
+<script src="layout.js"></script>
+<script src="source.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

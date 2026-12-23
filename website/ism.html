@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Management | BLIP</title>
+<meta name="description" content="A SIEM-lite student project: PySpark, hypothesis testing, machine learning and security management on real server and firewall logs.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+
+<main id="main">
+  <p class="load-error" id="load-error" role="alert" hidden></p>
+
+  <section id="ism" style="--accent:var(--green)">
+    <div class="arc" data-arc="SECURITY MANAGEMENT"></div>
+    <h1 class="title rise">An alert is only the start</h1>
+    <p class="intro rise">How long to keep logs, who does what, and which standards it supports.</p>
+    <div class="pills tabs" id="tabs"></div>
+    <div class="view" id="lifecycle-view" data-tab="Lifecycle">
+    <ol class="lifecycle" id="lifecycle"></ol>
+    </div>
+    <div class="view" id="retention-view" data-tab="Log retention">
+    <div class="panel">
+      <h3>How long logs are kept</h3>
+      <p class="note">CERT-In (India) requires logs for a rolling 180 days, stored within Indian jurisdiction.</p>
+      <div class="timeline" id="timeline"></div>
+      <div class="scroll" id="retention"></div>
+      <p class="note" id="retention-note"></p>
+    </div>
+    </div>
+    <div class="view" id="playbook-view" data-tab="Playbook">
+    <div class="panel">
+      <h3>Playbook: SSH password guessing</h3>
+      <p class="note" id="playbook-note"></p>
+      <ol class="playbook" id="playbook"></ol>
+    </div>
+    </div>
+    <div class="view" id="standards-view" data-tab="Standards">
+    <div class="panel">
+      <h3>Standards map</h3>
+      <p class="note">This shows which controls the project supports. It is not a certification.</p>
+      <div class="scroll" id="compliance"></div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script src="charts.js"></script>
+<script src="layout.js"></script>
+<script src="source.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
